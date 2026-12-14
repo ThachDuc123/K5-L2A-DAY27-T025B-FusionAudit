@@ -21,8 +21,8 @@
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: Lỗi đồng bộ thời gian giữa camera và LiDAR, vì calibration sai thì xe đỗ cũng lệch. Mã SNS (chấp nhận PRC). Ví dụ trong lab: seq03 cam05 frame 0–9, xe đỗ 1,9 px, xe chạy 12,5 px.
+   - Trả lời: Lệch đồng bộ, mã SNS hoặc PRC, không phải lỗi người gán nhãn. Vì vậy quyết định là Hold chứ không Rework nhãn. Đơn vị nhỏ nhất chỉ là camera đó trong đoạn frame bị lệch, ví dụ seq03 cam05 frame 0–9 (xe chạy 12,5 px, xe đỗ 1,9 px). Điều kiện mở Hold: bù lệch timestamp rồi chạy lại `moving_only` cho chênh lệch < 6 px.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: Nếu chỉnh ngưỡng sau khi thấy seq05 thì ngưỡng được may theo đáp án, precision đo trên seq05 không còn trung thực. Tag `lock-d27` chứng minh ngưỡng (ví dụ `v_max_car_ms: 30`) được chọn chỉ từ seq01–04.
+   - Trả lời: Mỗi quyết định Release ở seq05 dựa vào việc bộ kiểm tra không báo cờ. Nếu ngưỡng được chỉnh sau khi thấy seq05, việc cam03 và cam05 không có cờ không còn chứng minh là chúng sạch, nên Release không có căn cứ. Tag `lock-d27` là bằng chứng cho người nhận bàn giao rằng ngưỡng có trước dữ liệu.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: (1) Đổi ID giữa hai xe: box nhảy sang xe khác, như seq03 track 4/6 nhảy 9 m giữa frame 11 và 12 (84 m/s). (2) Box của một xe đặt sai vị trí ở một frame. Mở ảnh frame 12 của track đó: nếu box nằm đúng trên một xe nhưng là xe khác frame 11 thì là đổi ID; nếu box nằm chỗ trống thì là đặt sai vị trí.
+   - Trả lời: (1) Đổi ID giữa hai xe. (2) Box của một xe đặt sai chỗ ở một frame. Dấu hiệu trên bảng cờ: nếu có một track khác cùng báo tốc độ cao ở đúng các frame đó (seq03 track 4 và 6 cùng 84 m/s) thì nhiều khả năng là đổi ID. Một lượt mở frame sau bước nhảy sẽ xác nhận. Kết luận ảnh hưởng tới điều kiện Rework: đổi ID thì sửa ID cho cả hai track từ frame đó; đặt sai thì chỉ sửa một box.
