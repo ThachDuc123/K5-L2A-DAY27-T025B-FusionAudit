@@ -1,4 +1,4 @@
-# Xưởng tính năng CVAT · Nhóm T025.2
+# Xưởng tính năng CVAT · Nhóm T025B
 
 Chỉ ghi số tổng hợp. Không dán ảnh, ảnh chụp màn hình hay nhãn gốc.
 
