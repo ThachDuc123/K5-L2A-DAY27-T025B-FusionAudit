@@ -1,0 +1,13 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sửa track 3 frame 10–19 về l = 4.35 m (size_drift +25%); camera Release
+sequence_01,cam03,8,khong,1,0,SNS,Hold,Hiệu chỉnh lại calib cam03 từ frame 8 (1.10°); chạy lại calib_step < 0.5°; frame 0–7 Release
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sửa yaw track 2 frame 6–9 (lật 180°) và tách lại ID track 4/6 từ frame 12 (84 m/s); camera Release
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,1,0,SNS,Hold,Bù lệch timestamp cam05 frame 0–9 (xe chạy 12.5 px vs xe đỗ 1.9 px); chạy lại moving_only gap < 6 px
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sửa kích thước track 5 (l = 9.5 m) và xóa box ma track 90 frame 4–11 (< 10 điểm); camera Release
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,0,0,,Release,
