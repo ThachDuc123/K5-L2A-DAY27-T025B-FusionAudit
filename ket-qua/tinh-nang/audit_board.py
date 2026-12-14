@@ -166,7 +166,7 @@ def render(seq, th, grid, fixes, before, after):
     fx = "".join(f"<tr><td>{html.escape(x['kind'])}</td><td>{x['track']}</td><td>{x['frames']}</td><td>{html.escape(x['text'])}</td></tr>"
                  for x in fixes) or "<tr><td colspan=4>không có đề xuất</td></tr>"
     return f"""<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Bảng kiểm {seq}</title>
-<style>body{{font:14px system-ui,sans-serif;margin:24px;color:#222}}table{{border-collapse:collapse;margin:8px 0 20px}}
+<style>body{{font:14px system-ui,sans-serif;margin:24px;color:#222}}h1{{font-size:30px;margin:0 0 12px}}h2{{font-size:19px;margin:24px 0 6px}}table{{border-collapse:collapse;margin:8px 0 20px}}
 td,th{{border:1px solid #fff;padding:2px 6px;text-align:left}}.g td{{width:18px;height:18px;padding:0}}.f td,.f th{{border:1px solid #ccc}}</style>
 <h1>Bảng kiểm · {seq}</h1>
 <h2>Đèn tín hiệu camera</h2><p>Xanh &lt; ½ ngưỡng, vàng ≤ ngưỡng, đỏ &gt; ngưỡng (calib {th['calib_deg']}°, chạy−đỗ {th['moving_px']} px). Rê chuột để xem số.</p>
