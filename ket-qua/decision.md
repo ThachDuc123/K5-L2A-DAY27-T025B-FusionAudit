@@ -15,7 +15,10 @@
 | 04 | track 5, cả sequence | Rework (LBL) | l = 9,50 m, xe con khác dài 4,21–4,90 m | Sửa kích thước về cỡ xe con, hoặc đổi lớp nếu ảnh cho thấy xe dài |
 | 04 | track 90, frame 4–11 | Rework (MDL) | < 10 điểm LiDAR cả 8 frame, speed 0, không khớp detection 2D | Xóa box ma; thêm luật lọc box tiền gán nhãn < 10 điểm |
 | 04 | 3 camera, các track còn lại | Release | Lệch trung vị 1,8–3,1 px | |
-| 05 | hold-out | CHO_HOLDOUT | Chạy đúng một lần sau tag `lock-d27` | P3 điền sau khi P1 chạy `flags_holdout.csv` |
+| 05 | cam01, frame 12–19 | Hold (SNS) | Lệch 0,75°; xe đỗ 13 px và xe chạy 12 px, frame 0–11 chỉ 0,09–0,17° | Hiệu chỉnh lại calib cam01 từ frame 12, chạy lại `calib_step` cho kết quả < 0,5° |
+| 05 | cam01, frame 0–11 | Release | Lệch 0,09–0,17° | |
+| 05 | track 3 và 8, từ frame 15 | Rework (LBL) | Tốc độ ngầm 95 và 91 m/s; ID 3 nhảy từ xe đỗ (19; −6) sang xe chạy (14; 2) | Đổi lại ID cho frame 15–19; `implied_speed` hết cờ |
+| 05 | cam03, cam05, các track còn lại | Release | Lệch trung vị ≤ 4 px; không track nào thiếu điểm hay sai size/yaw | |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.

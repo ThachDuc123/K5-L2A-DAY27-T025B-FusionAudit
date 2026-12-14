@@ -11,3 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Hold,Bù lệch timestamp cam05 frame 0–9 (xe ch
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sửa kích thước track 5 (l = 9.5 m) và xóa box ma track 90 frame 4–11 (< 10 điểm); camera Release
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,0,0,,Release,
+sequence_05,cam01,12,khong,1,0,SNS,Hold,Hiệu chỉnh lại calib cam01 từ frame 12 (0.75°; xe đỗ 13 px và xe chạy 12 px); chạy lại calib_step < 0.5°; frame 0–11 Release
+sequence_05,cam03,,khong,0,0,,Release,
+sequence_05,cam05,,khong,2,0,LBL,Rework,Đổi lại ID track 3 và 8 cho frame 15–19 (95 và 91 m/s); camera Release
