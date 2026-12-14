@@ -28,11 +28,11 @@ SLIDES = [
         ["seq03 cam05 fr 0–9", "1,9 px", "12,5 px", "chỉ xe chạy lệch: đồng bộ (SNS/PRC)"],
         ["camera khỏe (10)", "1,6–3,1 px", "1,7–3,1 px", "gap ≤ 1,5 px"],
     ]),
-    ("4 · Sequence 05 (hold-out)", [
-        ["Mục", "Kết quả"],
-        ["Chạy sau tag lock-d27", "CHO_HOLDOUT"],
-        ["Số cờ / luật", "CHO_HOLDOUT"],
-        ["Cờ đã xác nhận (đúng/đã xem)", "CHO_HOLDOUT"],
+    ("4 · Sequence 05: 3 cờ, đúng 3/3, chạy một lần sau lock-d27", [
+        ["Cờ", "Số liệu", "Kết luận"],
+        ["cam01 calib_step fr 12–19", "0,75°; đỗ 13 px, chạy 12 px", "calibration (SNS) → Hold"],
+        ["track 3 + 8 implied_speed fr 14–15", "95 và 91 m/s", "đổi ID từ fr 15 (LBL) → Rework"],
+        ["cam03, cam05, track còn lại", "gap ≤ 3 px; l 4,25–4,80 m", "không lỗi lọt → Release"],
     ]),
     ("5 · Quyết định và điều kiện", [
         ["Đơn vị", "Quyết định", "Điều kiện"],
@@ -40,6 +40,8 @@ SLIDES = [
         ["seq03 cam05 fr 0–9", "Hold SNS", "bù timestamp, gap < 6 px"],
         ["seq01 tr3, seq03 tr2/4/6, seq04 tr5", "Rework LBL", "sửa size / yaw / ID"],
         ["seq04 track 90 fr 4–11", "Rework MDL", "xóa box ma"],
+        ["seq05 cam01 fr 12–19", "Hold SNS", "hiệu chỉnh lại, < 0,5°"],
+        ["seq05 track 3/8 từ fr 15", "Rework LBL", "đổi lại ID"],
         ["seq02 + phần còn lại", "Release", "0 cờ"],
     ]),
 ]
