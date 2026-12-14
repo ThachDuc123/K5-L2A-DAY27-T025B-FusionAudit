@@ -44,6 +44,13 @@ SLIDES = [
         ["seq05 track 3/8 từ fr 15", "Rework LBL", "đổi lại ID"],
         ["seq02 + phần còn lại", "Release", "0 cờ"],
     ]),
+    ("6 · Điểm cộng: bảng kiểm một trang (audit_board.py)", [
+        ["Thước đo (seq01–04)", "Trước", "Sau"],
+        ["Ô camera×frame cần nhìn", "240", "22 (ô đỏ)"],
+        ["Cờ nhãn còn lại sau đề xuất sửa", "6", "1 (seq04 tr5 cần người)"],
+        ["Chẩn đoán calib / đồng bộ", "mở ảnh xe đỗ + xe chạy", "tự động: cam03 calib, cam05 đồng bộ"],
+        ["Giới hạn", "", "đổi ID chỉ bắt cặp ≤ 2 m; size lỗi từ frame 0"],
+    ]),
 ]
 
 out = Path(__file__).with_name("present.pdf")
