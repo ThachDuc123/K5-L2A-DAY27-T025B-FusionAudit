@@ -1,0 +1,13 @@
+# Day 27 thresholds · nhánh A (chỉ đổi số). Phân bố lấy từ track_health_01..04.csv (41 track, gồm box ma seq04 track 90) và 240 cặp camera×frame.
+calib_deg: 0.5          # lý do: tiêu chí lô, giữ nguyên; 0,5° ≈ 8,7 px (fx=1000). Camera khỏe: trung vị/frame tối đa 0,25° (p95 0,20°) trên 200 camera×frame; seq01·cam03 từ frame 8 là 1,03–1,16°
+calib_min_frames: 3     # lý do: không camera khỏe nào vượt 0,5° dù 1 frame; đòi 3 frame liên tiếp để một frame nhiễu không thành cờ, lỗi thật kéo dài 10–12 frame
+moving_px: 6.0          # lý do: gap xe chạy − xe đỗ ở camera khỏe tối đa 4,5 px (p95 2,3 px, n=200); seq03·cam05 frame 0–9 gap 6,3–13,8 px; 6 nằm giữa đuôi khỏe và lỗi
+moving_speed_ms: 1.0    # lý do: xe đỗ 0,36–0,75 m/s (track 90 = 0) (nhiễu box), xe chạy 6,8–13,4 m/s; 1,0 tách sạch hai cụm
+size_cv: 0.05           # lý do: 38/41 track size_cv = 0, seq03 track 4/6 = 0,02 (do đổi ID), seq01 track 3 = 0,11; luật báo khi đổi > 10% so với 3 frame đầu
+yaw_jump_deg: 120       # lý do: 40/41 track max_yaw_jump = 0°, một track 180° (seq03 track 2); 120 vẫn chừa chỗ cho xe rẽ gấp thật
+v_max_car_ms: 30        # lý do: tốc độ bước frame lớn nhất ở track khỏe 14,1 m/s; đặt ≈2× (30) thay vì 50 để bắt cả đổi ID giữa hai xe gần nhau; seq03 cờ thật 84 m/s
+no_support_frames: 3    # lý do: chỉ seq04 track 90 (8 frame, speed 0, không có residual camera) thiếu điểm liên tục; 40 track còn lại không có chuỗi ≥ 3 frame < 10 điểm
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}   # lý do: l_mean xe con 4,21–4,90 m; seq04 track 5 l = 9,5 m ngoài khoảng
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
