@@ -1,0 +1,5 @@
+seq,red_cells,cam_frames,fixes,label_flags_before,label_flags_after
+sequence_01,12,60,1,1,0
+sequence_02,0,60,0,0,0
+sequence_03,10,60,2,3,0
+sequence_04,0,60,2,2,1
