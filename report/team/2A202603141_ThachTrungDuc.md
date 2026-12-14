@@ -21,8 +21,8 @@
 ## 4. Exit ticket (3 câu)
 
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: Lỗi đồng bộ thời gian giữa camera và LiDAR, vì calibration sai thì xe đỗ cũng lệch. Mã SNS (chấp nhận PRC). Ví dụ trong lab: seq03 cam05 frame 0–9, xe đỗ 1,9 px, xe chạy 12,5 px.
+   - Trả lời: Lỗi đồng bộ thời gian, mã SNS (chấp nhận PRC). Tôi nhìn theo ngưỡng `moving_px`: ở camera khỏe, xe chạy lệch hơn xe đỗ tối đa 4,5 px. Seq03 cam05 frame 0–9 lệch hơn tới 9,7 px, vượt ngưỡng 6 px. Nếu là calibration thì xe đỗ cũng phải lệch, nhưng xe đỗ ở đó chỉ 1,9 px.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: Nếu chỉnh ngưỡng sau khi thấy seq05 thì ngưỡng được may theo đáp án, precision đo trên seq05 không còn trung thực. Tag `lock-d27` chứng minh ngưỡng (ví dụ `v_max_car_ms: 30`) được chọn chỉ từ seq01–04.
+   - Trả lời: Vì ngưỡng phải được chọn khi chưa thấy đáp án. Tôi đổi `v_max_car_ms` từ 50 xuống 30 dựa trên tốc độ khỏe lớn nhất 14,1 m/s của seq01–04. Nếu sửa sau khi thấy seq05 có cờ 95 m/s thì kết quả 3/3 ở seq05 không còn chứng minh được gì. Tag `lock-d27` ghi lại rằng ngưỡng đã chốt trước.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: (1) Đổi ID giữa hai xe: box nhảy sang xe khác, như seq03 track 4/6 nhảy 9 m giữa frame 11 và 12 (84 m/s). (2) Box của một xe đặt sai vị trí ở một frame. Mở ảnh frame 12 của track đó: nếu box nằm đúng trên một xe nhưng là xe khác frame 11 thì là đổi ID; nếu box nằm chỗ trống thì là đặt sai vị trí.
+   - Trả lời: (1) Hai xe bị đổi ID cho nhau. (2) Box của một xe bị đặt sai chỗ ở một frame. Trước khi mở ảnh, tôi xem số: ở seq05, track 3 đi từ (19; −6) sang (14; 2) còn track 8 đi ngược lại, cùng ở frame 15. Hai track đổi chỗ cho nhau gợi ý đổi ID. Sau đó mở một lượt frame 15 cam05, chỉ tô track 3: box nằm trên xe khác là đổi ID, nằm trên mặt đường trống là đặt sai chỗ.
