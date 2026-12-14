@@ -1,0 +1,17 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,1,cam03,P2,calib_step: đối chứng trước bước nhảy,xe đỗ track 1-2 khớp cuboid; ảnh chưa lệch
+sequence_01,8,1,cam03,P2,calib_step: frame đầu của cờ,cả ảnh lệch phải ~35 px so với cuboid; xe đỗ và xe chạy track 8 lệch như nhau => calib đúng
+sequence_01,12,7,cam03,P2,calib_step: xe chạy có lệch như xe đỗ không,xe chạy track 7 lệch cùng hướng và cùng cỡ xe đỗ => calibration không phải đồng bộ
+sequence_01,9,3,cam01,P2,size_drift: trước khi đổi,cuboid ôm khít xe vàng l=4.35 m
+sequence_01,10,3,cam01,P2,size_drift: sau khi đổi,cuboid dài hơn xe; mép trước tràn sang xe đỏ (l=5.44 m) => cờ đúng
+sequence_03,2,1,cam05,P2,moving_only: xe đỗ đối chứng,xe đỗ đỏ track 1 khớp cuboid
+sequence_03,2,7,cam05,P2,moving_only: xe chạy,cuboid track 7 lệch ~35 px theo hướng chạy so với xe => lệch đồng bộ đúng
+sequence_03,15,8,cam05,P2,moving_only: sau đoạn cờ,xe chạy track 8 còn lệch nhẹ; dưới ngưỡng 6 px theo số liệu
+sequence_03,5,2,cam01,P2,yaw_flip: trước khi lật,yaw=-180 khớp hướng xe
+sequence_03,7,2,cam01,P2,yaw_flip: trong đoạn cờ,xe đỗ không xoay trong ảnh nhưng yaw=0 => lật 180° sai nhãn
+sequence_03,11,4,cam01,P2,implied_speed: trước khi đổi ID,ID 4 ở xe xanh gần; ID 6 ở xe xa
+sequence_03,12,6,cam01,P2,implied_speed: sau khi đổi ID,ID 6 nhảy sang xe xanh gần; ID 4 sang xe xa => đổi ID đúng (2 cờ cùng 1 lỗi)
+sequence_04,5,5,cam01,P2,size_plausible: l=9.5 m,cuboid dài vượt xe phía sau xe vàng
+sequence_04,5,5,cam01,P2,size_plausible: phóng to,cuboid vượt cả hai đầu khung detection 2D của xe thật => size sai đúng
+sequence_04,6,90,cam01,P2,no_support: có vật thể không,cuboid trên mặt đường trống; không xe; không cụm điểm LiDAR => box ma đúng
+sequence_04,10,90,cam03,P2,no_support: góc khác,track 90 không nằm trong khung cam03 => lượt không có thông tin
