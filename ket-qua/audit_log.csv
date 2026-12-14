@@ -15,3 +15,10 @@ sequence_04,5,5,cam01,P2,size_plausible: l=9.5 m,cuboid dài vượt xe phía sa
 sequence_04,5,5,cam01,P2,size_plausible: phóng to,cuboid vượt cả hai đầu khung detection 2D của xe thật => size sai đúng
 sequence_04,6,90,cam01,P2,no_support: có vật thể không,cuboid trên mặt đường trống; không xe; không cụm điểm LiDAR => box ma đúng
 sequence_04,10,90,cam03,P2,no_support: góc khác,track 90 không nằm trong khung cam03 => lượt không có thông tin
+sequence_05,14,3,cam05,P2,implied_speed: trước khi nhảy,ảnh ghép track 3 và 8; nhãn quá nhỏ chưa đọc được ID
+sequence_05,15,8,cam05,P2,implied_speed: sau khi nhảy,hai cuboid vẫn nằm đúng trên hai xe => không phải box đặt sai chỗ
+sequence_05,11,1,cam01,P2,calib_step: đối chứng trước bước nhảy,xe đỗ đỏ track 1 khớp cuboid
+sequence_05,12,1,cam01,P2,calib_step: frame đầu của cờ,cuboid xe đỗ track 1 lệch khỏi ảnh (trung vị 13 px)
+sequence_05,12,9,cam01,P2,calib_step: xe chạy,xe chạy track 9 lệch cùng chiều với xe đỗ (12 px) => calibration không phải đồng bộ
+sequence_05,14,3,cam05,P2,implied_speed: chỉ tô track 3,ID 3 nằm trên xe vàng đang đỗ
+sequence_05,15,3,cam05,P2,implied_speed: chỉ tô track 3,ID 3 nhảy sang xe tím đang chạy => đổi ID 3 và 8 từ frame 15 đúng
