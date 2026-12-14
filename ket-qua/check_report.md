@@ -1,6 +1,6 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-Ngưỡng: `ket-qua/thresholds.yaml` (nhánh A). Đã xem 8/8 cờ, 16 lượt mở ảnh (`audit_log.csv`). Cách xem: CVAT local không chạy được hôm làm bài (Docker bị xóa), nên nhóm vẽ cuboid, điểm LiDAR và detection 2D lên ảnh camera bằng `day27_geometry.project_box` (cùng phép chiếu với CVAT ≥ 2.84). Sẽ đối chiếu lại trên CVAT khi chạy lại được.
+Ngưỡng: `ket-qua/thresholds.yaml` (nhánh A). Seq01–04: đã xem 8/8 cờ, 16 lượt mở ảnh (`audit_log.csv`). Cách xem: CVAT local không chạy được hôm làm bài (Docker bị xóa), nên nhóm vẽ cuboid, điểm LiDAR và detection 2D lên ảnh camera bằng `day27_geometry.project_box` (cùng phép chiếu với CVAT ≥ 2.84). Sẽ đối chiếu lại trên CVAT khi chạy lại được.
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -14,6 +14,8 @@ Ngưỡng: `ket-qua/thresholds.yaml` (nhánh A). Đã xem 8/8 cờ, 16 lượt m
 Sequence sạch (nếu có) và ngưỡng đã chỉnh vì nó: sequence 02 không có cờ nào. Kiểm tra ngưỡng có quá lỏng không: ở seq02, độ lệch trung vị theo frame tối đa 0,25° (ngưỡng 0,5°), gap chạy − đỗ trung vị ≤ 1,5 px (ngưỡng 6 px), mọi track size_cv = 0 và yaw jump = 0°. Không có giá trị nào nằm sát ngưỡng, nên không chỉnh. Chỉ đổi `v_max_car_ms` 50 → 30, vì tốc độ bước frame lớn nhất ở track khỏe là 14,1 m/s; số cờ seq01–04 không đổi (8).
 
 Tổng: 8/8 cờ đúng, không có cờ sai. Mẫu nhỏ (8 cờ), nên chưa kết luận được precision của luật trên dữ liệu mới. Một điểm yếu: `implied_speed` báo 2 cờ cho 1 lỗi đổi ID.
+
+Sequence 05 (hold-out, chạy một lần sau tag `lock-d27`, ngưỡng không đổi): 3 cờ, đã xem 3/3, đúng 3/3. `calib_step` cam01 frame 12–19 (0,75°) đúng 1/1; `implied_speed` track 3 và 8 frame 14–15 (95 và 91 m/s) đúng 2/2. Cả hai cờ `implied_speed` là cùng một lỗi đổi ID, giống seq03. Kiểm lỗi lọt: cam03 và cam05 có gap chạy − đỗ ≤ 3 px; mọi track có l 4,25–4,80 m, yaw không đổi và đủ điểm LiDAR, nên không thấy lỗi nào bị bỏ sót. Quỹ lượt cả bài: 23/30.
 
 Phân biệt đồng bộ và calibration: trên seq01 cam03 frame 8–19, xe đỗ (track 1–6) lệch 18,7 px, xe chạy (track 7–10) lệch 20,5 px. Hai nhóm lệch như nhau và bước nhảy giữ từ frame 8, nên đây là **calibration**. Trên seq03 cam05 frame 0–9, xe đỗ (track 1–6) lệch 1,9 px, xe chạy (track 7–10, 10,6–12,9 m/s) lệch 12,5 px. Chỉ xe chạy lệch, nên đây là **đồng bộ thời gian**.
 
