@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm): T025.2
+- Tên nhóm (mã nhóm): T025B
 - Lớp / Level: K5 / L2A
 - Nhánh thực hiện: A
-- Repo nhóm: `K5-L2A-DAY27-T025.2-FusionAudit`
+- Repo nhóm: `K5-L2A-DAY27-T025B-FusionAudit`
 
 ## Thành viên
 
