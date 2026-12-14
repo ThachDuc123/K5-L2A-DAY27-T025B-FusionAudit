@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): T025.2
+- Lớp / Level: K5 / L2A
+- Nhánh thực hiện: A
+- Repo nhóm: `K5-L2A-DAY27-T025.2-FusionAudit`
 
 ## Thành viên
 
@@ -13,10 +13,9 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   1 | Thạch Trung Đức | 2A202603141 | 26ai.ductt3@vinuni.edu.vn | P1 | Trưởng guideline + Người chạy lệnh (`thresholds.yaml`, `labkit`, `fusion_checks_l2.py`, `flags_0N.csv`, hold-out seq05) |
+|   2 | Lê Văn Trung Tính | 2A202603145 | 26ai.tinhlvt@vinuni.edu.vn | P2 | Trưởng nhật ký (CVAT, `audit_log.csv`, giữ quỹ 30 lượt, `check_report.md`) |
+|   3 | Đinh Quang Thắng | 2A202603152 | 26ai.thangdq4@vinuni.edu.vn | P3 | Trưởng QC + Điều phối (`qc6.csv`, `decision.md`, 5 slide, báo cáo nhóm, giữ giờ) |
 
 *(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
 
@@ -24,9 +23,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: 1 (xe đỏ, 0,58 m/s) trên cam01: cuboid, điểm LiDAR và ảnh trùng nhau; lệch trung vị 1,3 px
+- Xe chạy track: 7 (xe tím, khoảng 12 m/s) trên cam01: ba nhân chứng đồng ý; lệch trung vị 1,1 px
+- Nhân chứng đang bất đồng (nếu có): không có ở frame 0 (cả 3 camera ≤ 2 px). Xem bằng ảnh chiếu cuboid (`day27_geometry.project_box`, cùng phép chiếu CVAT ≥ 2.84) vì CVAT local tạm không chạy được
 
 ## Cá nhân
 
